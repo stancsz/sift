@@ -4,22 +4,22 @@
 
 # Sift
 
-[Official site](https://stancsz.github.io/sift/) · [Market position and maturity](docs/market-position.md) · [Unpublished research draft (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Product and research values](#product-and-research-values)
+**English** | [简体中文](README.zh-CN.md) · [Official site](https://stancsz.github.io/sift/) · [Quick start](#quick-start) · [Research draft](paper/main.pdf) · [LaTeX source](paper/main.tex)
 
-**When tool history grows, keep relevant evidence in your coding agent’s next request.**
+**Can your agent still find the one setting buried in yesterday’s logs?**
+
+Sift runs on CPU. It keeps the active request and current tool work intact, then fills the remaining space with relevant excerpts from older history. If the current work alone exceeds the budget, Sift stops. No summary model is required.
+
+[Try the offline trace](https://stancsz.github.io/sift/#try) to see which lines reach the model. [Report a missing clue](https://github.com/stancsz/sift/issues/new?labels=context-quality) with a synthetic trace, token budget and the line you needed.
 
 [![Tests](https://github.com/stancsz/sift/actions/workflows/test.yml/badge.svg)](https://github.com/stancsz/sift/actions/workflows/test.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](pyproject.toml)
 [![MIT license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Release](https://img.shields.io/github/v/tag/stancsz/sift?label=release)](https://github.com/stancsz/sift/tags)
 
-**Maturity:** public pre-release. The exposed LongBench cohort shows a measured token/score trade-off; blind coding-agent quality, broad retention, and external adoption remain unestablished. See [market position and next experiment](docs/market-position.md).
+**What did a smaller prompt cost in quality?** In a public LongBench v2 development run, Sift used **59.66% fewer prompt tokens** across valid receipts for 344 questions. On the 343 fully paired questions, its majority score fell **5.25 percentage points** versus full context. The questions were visible during development. Coding-agent performance on unseen tasks remains open.
 
-For coding-agent builders with long tool histories, Sift preserves the active request and tool work exactly when they fit, deterministically selects older task-related excerpts, and fails closed if current work cannot fit. It does this without a summary-model call.
-
-**Measured trade-off:** on an exposed 344-question LongBench cohort, Sift used 59.66% fewer provider prompt tokens while its task-majority score was 5.25 percentage points lower than full context. This is not blind evidence or coding-agent success evidence.
-
-**[Run the offline trace demo — no model required](https://stancsz.github.io/sift/#try)**
+[Inspect the comparison](#broader-longbench-v2-cohort-344-questions-three-repeats-per-arm) · [Help reproduce it](#reproduce-and-contribute) · [Preview limits](docs/market-position.md) · [Product and research values](#product-and-research-values)
 
 > **Preview release:** install `v0.11.1` from GitHub. It defaults to a 32,768-token target and fixes machine-readable overflow handling, native CLI continuations, and historical retention signals. Sift is not yet published to PyPI. This remains a preview; see the [release notes](docs/release-notes-0.11.1.md) and [roadmap](ROADMAP.md).
 
@@ -390,7 +390,7 @@ Sift preserves the active request and recent tool work, selects older task-relat
 
 - **Current-task preservation:** protected work is not silently dropped to satisfy a token target.
 - **No generated summary step:** selection is deterministic.
-- **Measured trade-off:** on the exposed 343-question paired cohort, Sift used 59.66% fewer prompt tokens and scored 5.25 points lower on task-majority than Full context.
+- **Measured trade-off:** Sift used 59.66% fewer prompt tokens across valid receipts in the exposed 344-question run. It scored 5.25 percentage points lower than full context on the 343 fully paired questions.
 - **Limits remain visible:** this is not blind evidence or coding-agent success evidence; broad agent quality is not established.
 
 [Unpublished research draft (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex). Not submitted to arXiv; no identifier is claimed.
